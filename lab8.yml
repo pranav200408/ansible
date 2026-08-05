@@ -1,0 +1,20 @@
+---
+- hosts: remote
+
+  tasks:
+    - name: Enable and start Jenkins
+      ansible.builtin.service:
+        name: jenkins
+        enabled: true
+        state: started
+
+    - name: Get IP and construct URL
+      ansible.builtin.shell: |
+        ip=$(ip -4 addr show ens160 | awk '/inet / {print $2}' | cut -d/ -f1)
+        echo "http://${ip}:8080"
+      register: url_output
+      changed_when: false
+
+    - name: Print Jenkins URL
+      ansible.builtin.debug:
+        msg: "{{ url_output.stdout }}"
