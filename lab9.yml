@@ -1,0 +1,20 @@
+---
+- name: Install Jenkins using Handler
+  hosts: remote
+  become: true
+
+  tasks:
+    - name: Install Jenkins
+      ansible.builtin.dnf:
+        name: jenkins
+        state: present
+      register: jenkins_install
+      notify: Enable and start Jenkins
+
+  handlers:
+    - name: Enable and start Jenkins
+      ansible.builtin.systemd:
+        name: jenkins
+        enabled: true
+        state: started
+      when: jenkins_install is changed
