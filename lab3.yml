@@ -1,0 +1,17 @@
+
+- name: test
+  hosts: local
+  tasks:
+  - name: Example from an Ansible Playbook
+    ansible.builtin.ping:
+  - name: print msg
+    debug:
+     msg: hello from 1
+- name: test1
+  hosts: remote
+  tasks:
+  - name: Example from an Ansible Playbook
+    ansible.builtin.ping:
+  - name: print msg
+    debug:
+     msg: hello from 2
